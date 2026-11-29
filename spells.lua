@@ -769,7 +769,6 @@ local spells = {
             'Maelstrom Blade|Tatsurjiro NPC',
             'Maximum Effort Discipline|Tatsurjiro NPC',
             'Roaring Hatred|Tatsurjiro NPC',
-            'Scowl|Tatsurjiro NPC',
             'Vanquisher\'s Aura|Tatsurjiro NPC',
         },		
         [70] = {
