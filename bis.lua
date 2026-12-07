@@ -5351,7 +5351,6 @@ return {
 			['Food'] = 'Hunter\'s Meat and Taters',
 			['Drink'] = 'Stalker\'s Spirit Slush',
 			['Idol'] = '9 Paths of Despair',
-			['VeiledBlade'] = 'Nightveil Emblem - DPS/82789',
 		},
 		['Berserker'] = {
 			['BellikosFang'] = 'Fragmented Bellikos Fang',
@@ -5359,7 +5358,6 @@ return {
 			['Food'] = 'Hunter\'s Meat and Taters',
 			['Drink'] = 'Stalker\'s Spirit Slush',
 			['Idol'] = '9 Paths of Despair',
-			['VeiledBlade'] = 'Nightveil Emblem - DPS/82789',
 		},
 		['Beastlord'] = {
 			['BellikosClaws'] = 'Splintered Bellikos Claws',
@@ -5369,7 +5367,6 @@ return {
 			['Drink'] = 'Stalker\'s Spirit Slush',
 			['Idol'] = '9 Paths of Despair',
 			['Cranium (Pri/2nd)'] = 'Cranium of Eternal Pain',
-			['VeiledBlade'] = 'Nightveil Emblem - DPS/82789',
 		},
 		['Cleric'] = {
 			['BellikosEye'] = 'Obsidian Bellikos Eye',
@@ -5380,7 +5377,6 @@ return {
 			['Drink'] = 'Darting Dragonroot Daiquiri',
 			['Tacvi Clicky'] = 'Weighted Hammer of Conviction',
 			['Veeshan Clicky'] = 'Aged Shissar Apothic Staff',
-			['VeiledSeal'] = 'Nightveil Emblem - Priest/82788',
 		},
 		['Druid'] = {
 			['BellikosEye'] = 'Obsidian Bellikos Eye',
@@ -5391,7 +5387,6 @@ return {
 			['Tacvi Clicky'] = 'Kelp-Covered Hammer',
 			['Veeshan Clicky'] = 'Aged Dragon Spine Staff',
 			['FireCrown'] = 'Crown of Fire Nimbus',
-			['VeiledSeal'] = 'Nightveil Emblem - Priest/82788',
 		},
 		['Enchanter'] = {
 			['BellikosEye'] = 'Obsidian Bellikos Eye',
@@ -5401,7 +5396,6 @@ return {
 			['Drink'] = 'Arcane Ambrosia Daiquiri',
 			['Tacvi Clicky'] = 'Hammer of Delusions',
 			['Veeshan Clicky'] = 'Aged Shissar Focus Staff',
-			['VeiledEclipse'] = 'Nightveil Emblem - Caster/82790',
 		},
 		['Magician'] = {
 			['BellikosEye'] = 'Obsidian Bellikos Eye',
@@ -5412,7 +5406,6 @@ return {
 			['Tacvi Clicky'] = 'Dagger of Evil Summons',
 			['Veeshan Clicky'] = 'Aged Sarnak Channeler Staff',
 			['FireCrown'] = 'Crown of Fire Nimbus',
-			['VeiledEclipse'] = 'Nightveil Emblem - Caster/82790',
 		},
 		['Monk'] = {
 			['BellikosClaws'] = 'Splintered Bellikos Claws',
@@ -5421,7 +5414,6 @@ return {
 			['Food'] = 'Hunter\'s Meat and Taters',
 			['Drink'] = 'Stalker\'s Spirit Slush',
 			['Idol'] = '9 Paths of Despair',
-			['VeiledBlade'] = 'Nightveil Emblem - DPS/82789',
 		},
 		['Necromancer'] = {
 			['BellikosEye'] = 'Obsidian Bellikos Eye',
@@ -5431,7 +5423,6 @@ return {
 			['Drink'] = 'Darting Dragonroot Daiquiri',
 			['Tacvi Clicky'] = 'Dagger of Death',
 			['Veeshan Clicky'] = 'Aged Shissar Deathspeaker Staff',
-			['VeiledEclipse'] = 'Nightveil Emblem - Caster/82790',
 		},
 		['Paladin'] = {
 			['BellikosClaws'] = 'Splintered Bellikos Claws',
@@ -5443,7 +5434,6 @@ return {
 			['Drink'] = 'Bamboo Defender Margarita',
 			['Idol'] = '9 Paths of Despair',
 			['Tempest (Pri)'] = 'Tempest of the Wyrm',
-			['VeiledBastion'] = 'Nightveil Emblem - Tank/82787',
 		},
 		['Ranger'] = {
 			['BellikosClaws'] = 'Splintered Bellikos Claws',
@@ -5454,7 +5444,6 @@ return {
 			['Food'] = 'Hunter\'s Meat and Taters',
 			['Drink'] = 'Stalker\'s Spirit Slush',
 			['FireCrown'] = 'Crown of Fire Nimbus',
-			['VeiledBlade'] = 'Nightveil Emblem - DPS/82789',
 		},
 		['Rogue'] = {
 			['BellikosClaws'] = 'Splintered Bellikos Claws',
@@ -5462,7 +5451,6 @@ return {
 			['Food'] = 'Hunter\'s Meat and Taters',
 			['Drink'] = 'Stalker\'s Spirit Slush',
 			['Idol'] = '9 Paths of Despair',
-			['VeiledBlade'] = 'Nightveil Emblem - DPS/82789',
 		},
 		['Shadow Knight'] = {
 			['BellikosClaws'] = 'Splintered Bellikos Claws',
@@ -5474,7 +5462,6 @@ return {
 			['Drink'] = 'Bamboo Defender Margarita',
 			['Idol'] = '9 Paths of Despair',
 			['Tempest (Pri)'] = 'Tempest of the Wyrm',
-			['VeiledBastion'] = 'Nightveil Emblem - Tank/82787',
 		},
 		['Shaman'] = {
 			['BellikosEye'] = 'Obsidian Bellikos Eye',			
@@ -5484,7 +5471,6 @@ return {
 			['Drink'] = 'Darting Dragonroot Daiquiri',
 			['Tacvi Clicky'] = 'Zun\'Muram\'s Spear of Doom',
 			['Veeshan Clicky'] = 'Aged Hammer of the Dragonborn',
-			['VeiledSeal'] = 'Nightveil Emblem - Priest/82788',
 		},
 		['Warrior'] = {
 			['BellikosClaws'] = 'Splintered Bellikos Claws',
@@ -5495,7 +5481,6 @@ return {
 			['Drink'] = 'Bamboo Defender Margarita',
 			['Idol'] = '9 Paths of Despair',
 			['Ember (Pri)'] = 'Ember of the Broodlords',
-			['VeiledBastion'] = 'Nightveil Emblem - Tank/82787',
 		},
 		['Wizard'] = {
 			['BellikosEye'] = 'Obsidian Bellikos Eye',
@@ -5506,7 +5491,6 @@ return {
 			['Tacvi Clicky'] = 'Scepter of Incantations',
 			['Veeshan Clicky'] = 'Aged Shissar Elementalist\'s Staff',		
 			['FireCrown'] = 'Crown of Fire Nimbus',	
-			['VeiledEclipse'] = 'Nightveil Emblem - Caster/82790',			
 		},
 		['Template'] = {
 			['BIC1'] = 'Black Gemstone of Death',
@@ -5553,7 +5537,6 @@ return {
 				{Name='Power of 6 (Keepsakes)', Slots={'Symbol','Destruction','Mending','Persistence','Suffering','Cleaving','Deflection','Evasion','Ferocity'}},
 				{Name='Power of 9 (Clue)', Slots={'Eyes', 'Tongue','Idol','Oculus','Horseshoe'}},				
 				{Name='The Crimson Curse', Slots={'BloodcursedCrown','FireCrown'}},
-				{Name='Chromatic Veil', Slots={'VeiledBastion','VeiledBlade','VeiledSeal','VeiledEclipse'}},
 				{Name='VP Hardcore', Slots={'Ember (Pri)','Tempest (Pri)','Cranium (Pri/2nd)','Sigil','Satchel','HeartAnguish','HeartDread'}},
 				{Name='Mana Source', Slots={'Honed','FracturedIris','GuardianPetamorph'}},								
 				{Name='Kithicor', Slots={'BellikosClaws','BellikosFang','BellikosEye','BellikosTear','BellikosDoll'}},
@@ -5569,82 +5552,100 @@ return {
 			['PrimaryAug'] = 'Oval Aspect of Venom',
 			['SecondaryAug'] = 'Oval Aspect of Flame',
 			['RangeAug'] = 'Oval Aspect of Exchange',
+			['VeiledBlade'] = 'Nightveil Emblem - DPS/82789/82856',
 		},
 		['Berserker'] = {
 			['PrimaryAug'] = 'Pear Aspect of Chaos',
 			['RangeAug'] = 'Oval Aspect of Exchange',
+			['VeiledBlade'] = 'Nightveil Emblem - DPS/82789/82856',
 		},
 		['Beastlord'] = {
 			['PrimaryAug'] = 'Oval Aspect of Vampirism',
 			['SecondaryAug'] = 'Marquise Aspect of Frost',
 			['RangeAug'] = 'Marquise Aspect of Venom',
+			['VeiledBlade'] = 'Nightveil Emblem - DPS/82789/82856',
 		},
 		['Cleric'] = {
 			['PrimaryAug'] = 'Trilliant Aspect of Survival',
 			['RangeAug'] = 'Trilliant Aspect of Exchange',
+			['VeiledSeal'] = 'Nightveil Emblem - Priest/82788/82856',
 		},
 		['Druid'] = {
 			['PrimaryAug'] = 'Trilliant Aspect of Survival',
 			['RangeAug'] = 'Trilliant Aspect of Exchange',
+			['VeiledSeal'] = 'Nightveil Emblem - Priest/82788/82856',
 		},
 		['Enchanter'] = {
 			['PrimaryAug'] = 'Marquise Aspect of Lightning',
 			['SecondaryAug'] = 'Marquise Aspect of Enduring',
 			['RangeAug'] = 'Marquise Aspect of Exchange',
+			['VeiledEclipse'] = 'Nightveil Emblem - Caster/82790/82856',
 		},
 		['Magician'] = {
 			['PrimaryAug'] = 'Marquise Aspect of Flame',
 			['SecondaryAug'] = 'Marquise Aspect of Lightning',
 			['RangeAug'] = 'Marquise Aspect of Exchange',
+			['VeiledEclipse'] = 'Nightveil Emblem - Caster/82790/82856',
 		},
 		['Monk'] = {
 			['PrimaryAug'] = 'Oval Aspect of Chaos',
 			['SecondaryAug'] = 'Oval Aspect of Venom',
 			['RangeAug'] = 'Oval Aspect of Exchange',
+			['VeiledBlade'] = 'Nightveil Emblem - DPS/82789/82856',
 		},
 		['Necromancer'] = {
 			['PrimaryAug'] = 'Marquise Aspect of Vampirism',
 			['SecondaryAug'] = 'Marquise Aspect of Lightning',
 			['RangeAug'] = 'Marquise Aspect of Exchange',
+			['VeiledEclipse'] = 'Nightveil Emblem - Caster/82790/82856',
 		},
 		['Paladin'] = {
 			['PrimaryAug'] = 'Square Aspect of Survival',
 			['RangeAug'] = 'Square Aspect of Exchange',
+			['VeiledBastion'] = 'Nightveil Emblem - Tank/82787/82856',
 		},
 		['Ranger'] = {
 			['PrimaryAug'] = 'Marquise Aspect of Frost',
 			['SecondaryAug'] = 'Marquise Aspect of Flame',
 			['RangeAug'] = 'Oval Aspect of Chaos',
+			['VeiledBlade'] = 'Nightveil Emblem - DPS/82789/82856',
 		},
 		['Rogue'] = {
 			['PrimaryAug'] = 'Oval Aspect of Chaos',
 			['SecondaryAug'] = 'Oval Aspect of Venom',
 			['RangeAug'] = 'Oval Aspect of Exchange',
+			['VeiledBlade'] = 'Nightveil Emblem - DPS/82789/82856',
 		},
 		['Shadow Knight'] = {
 			['PrimaryAug'] = 'Square Aspect of Survival',
 			['RangeAug'] = 'Square Aspect of Exchange',
+			['VeiledBastion'] = 'Nightveil Emblem - Tank/82787/82856',
 		},
 		['Shaman'] = {
 			['PrimaryAug'] = 'Trilliant Aspect of Survival',
 			['RangeAug'] = 'Trilliant Aspect of Exchange',
+			['VeiledSeal'] = 'Nightveil Emblem - Priest/82788/82856',
 		},
 		['Warrior'] = {
 			['PrimaryAug'] = 'Square Aspect of Survival',
 			['RangeAug'] = 'Square Aspect of Exchange',
+			['VeiledBastion'] = 'Nightveil Emblem - Tank/82787/82856',
 		},
 		['Wizard'] = {
 			['PrimaryAug'] = 'Marquise Aspect of Flame',
 			['SecondaryAug'] = 'Marquise Aspect of Lightning',
 			['RangeAug'] = 'Marquise Aspect of Exchange',
+			['VeiledEclipse'] = 'Nightveil Emblem - Caster/82790/82856',
 		},
 		['Main'] = {
 			['Slots'] = {
-				{Name='Nightveil Augs', Slots={'Codex','PrimaryAug','SecondaryAug','RangeAug',}}
+				{Name='Nightveil Augs', Slots={'Codex','PrimaryAug','SecondaryAug','RangeAug',}},
+				{Name='Chromatic Veil', Slots={'VeiledBastion','VeiledBlade','VeiledSeal','VeiledEclipse','Veiled Aug'}},
 			}
 		},
 		['Template'] = {
 			['Codex'] = 'Codex of Numbers',
+			['Veiled Aug'] = 'Veiled Aug (any)/82857/82858/82859/82860',
 		},
 	},
 	-- {Name='Brawler\'s', Slots={'Brawler\'s Amorphous Lightning','Brawler\'s Amorphous Flame','Brawler\'s Amorphous Frost','Brawler\'s Amorphous Venom','Brawler\'s Amorphous Vampirism','Brawler\'s Amorphous Enduring','Brawler\'s Amorphous Exchange','Brawler\'s Amorphous Chaos',}}
