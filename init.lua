@@ -8,7 +8,7 @@ Inspired by TurboGear - Drel
 
 Tracker lua script for all the good stuff to have on Project Lazarus server.
 ]]
-local meta			= {version = '1.1.2', name = string.match(string.gsub(debug.getinfo(1, 'S').short_src, '\\init.lua', ''), "[^\\]+$")}
+local meta			= {version = '1.1.3', name = string.match(string.gsub(debug.getinfo(1, 'S').short_src, '\\init.lua', ''), "[^\\]+$")}
 local mq			= require('mq')
 local ImGui			= require('ImGui')
 -- Lazbis visual theme based on TurboGear v1.2.96 (drel-git/Turbo).
@@ -2449,8 +2449,9 @@ local function slotRow(slot, tmpGear)
 					else
 						local lootDropper = color[2] == 0 and bisConfig.LootDroppers[actualName]
 						local resolvedInvSlot = tmpGear[char.Name][realSlot].location or resolveInvSlot(invslot)
-						--ImGui.Text('%s%s', itemName, lootDropper and ' ('..lootDropper..')' or '')
-						local cut = gearOrder.cellText(string.format('%s%s%s', itemName, settings.ShowSlots and resolvedInvSlot or '', lootDropper and ' ('..lootDropper..')' or ''))
+						-- Rows listed in bisConfig.ShowFound name the stage that was found, e.g. Ancient Draconic Lockbox VII.
+						local shownName = bisConfig.ShowFound and bisConfig.ShowFound[itemName] and actualName or itemName
+						local cut = gearOrder.cellText(string.format('%s%s%s', shownName, settings.ShowSlots and resolvedInvSlot or '', lootDropper and ' ('..lootDropper..')' or ''))
 						ImGui.PopStyleColor()
 						if ImGui.IsItemHovered() then
 							--local resolvedInvSlot = tmpGear[char.Name][realSlot].location or resolveInvSlot(invslot)

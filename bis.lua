@@ -52,6 +52,10 @@ return {
 		['sebilis'] = {group='Raid Best In Slot', index=5},
 		['fungal'] = {group='Raid Best In Slot', index=6},
 	},
+	-- Rows that show the item actually found instead of the row name (upgrade stages).
+	['ShowFound'] = {
+		['Ancient Draconic Lockbox (I-X)'] = true,
+	},
 	-- Upgrade chains, oldest to newest: owning a later item marks the earlier rows complete.
 	-- A stage's row is `slot` (`slots` overrides it per class), or the row asking for the item named `item`.
 	['Chains'] = {
@@ -2726,7 +2730,7 @@ return {
 			['Materium3'] = 'Tertiary Materium of Legends/62537',
 			['Misc1'] = 'Dark Reign Elite Satchel/66731',
 			['Misc2'] = 'Dark Reign Initiate Satchel/66732',
-			['Misc3'] = 'Ancient Draconic Lockbox I/66733',
+			['Misc3'] = 'Ancient Draconic Lockbox (I-X)/82835/82834/82833/82832/82831/82830/82829/82828/82827/66733',
 			['Scales'] = 'Scales of the Lava Dragon/66904',
 			['Misc5'] = 'Draconium Surveyor\'s Waystone/43224',
 		},
