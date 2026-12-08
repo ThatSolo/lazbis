@@ -5370,7 +5370,6 @@ return {
 			['Food'] = 'Hunter\'s Meat and Taters',
 			['Drink'] = 'Stalker\'s Spirit Slush',
 			['Idol'] = '9 Paths of Despair',
-			['Cranium (Pri/2nd)'] = 'Cranium of Eternal Pain',
 		},
 		['Cleric'] = {
 			['BellikosEye'] = 'Obsidian Bellikos Eye',
@@ -5437,7 +5436,6 @@ return {
 			['Food'] = 'Armored Starfish Skewers',
 			['Drink'] = 'Bamboo Defender Margarita',
 			['Idol'] = '9 Paths of Despair',
-			['Tempest (Pri)'] = 'Tempest of the Wyrm',
 		},
 		['Ranger'] = {
 			['BellikosClaws'] = 'Splintered Bellikos Claws',
@@ -5465,7 +5463,6 @@ return {
 			['Food'] = 'Armored Starfish Skewers',
 			['Drink'] = 'Bamboo Defender Margarita',
 			['Idol'] = '9 Paths of Despair',
-			['Tempest (Pri)'] = 'Tempest of the Wyrm',
 		},
 		['Shaman'] = {
 			['BellikosEye'] = 'Obsidian Bellikos Eye',			
@@ -5484,7 +5481,6 @@ return {
 			['Food'] = 'Armored Starfish Skewers',
 			['Drink'] = 'Bamboo Defender Margarita',
 			['Idol'] = '9 Paths of Despair',
-			['Ember (Pri)'] = 'Ember of the Broodlords',
 		},
 		['Wizard'] = {
 			['BellikosEye'] = 'Obsidian Bellikos Eye',
@@ -5513,8 +5509,6 @@ return {
 			['Ferocity'] = 'Hexed Umbra of Ferocity',
 			['FracturedIris'] = 'Gaze of the Fractured Iris',	
 			['GuardianPetamorph'] = 'Petamorph Wand - Crystalline Guardian',	
-			['HeartAnguish'] = 'Heart of Anguish',
-			['HeartDread'] = 'Heart of Dread',
 			['Horseshoe'] = '9 Spheres of Ascension',
 			['IntricateFigurine'] = 'Intricate Wooden Figurine',
 			['Kithikor PortKey'] = 'Dollmaker\'s Key',
@@ -5527,8 +5521,6 @@ return {
 			['OtherworldlySoul'] = 'Otherworldly Soul',
 			['Persistence'] = 'Hexed Umbra of Persistence',
 			['Radix'] = 'Radix',
-			['Satchel'] = 'Ascendant Dragonhide Satchel',
-			['Sigil'] = 'Sigil of the Claws',				
 			['Suffering'] = 'Hexed Umbra of Suffering',
 			['Symbol'] = 'Symbol of Uhl\'Zaroth',
 			['Tongue'] = '9 Realms of Transition',
@@ -5541,7 +5533,6 @@ return {
 				{Name='Power of 6 (Keepsakes)', Slots={'Symbol','Destruction','Mending','Persistence','Suffering','Cleaving','Deflection','Evasion','Ferocity'}},
 				{Name='Power of 9 (Clue)', Slots={'Eyes', 'Tongue','Idol','Oculus','Horseshoe'}},				
 				{Name='The Crimson Curse', Slots={'BloodcursedCrown','FireCrown'}},
-				{Name='VP Hardcore', Slots={'Ember (Pri)','Tempest (Pri)','Cranium (Pri/2nd)','Sigil','Satchel','HeartAnguish','HeartDread'}},
 				{Name='Mana Source', Slots={'Honed','FracturedIris','GuardianPetamorph'}},								
 				{Name='Kithicor', Slots={'BellikosClaws','BellikosFang','BellikosEye','BellikosTear','BellikosDoll'}},
 				{Name='Powersource', Slots={'EOC','Radix','LuminousEssence','OtherworldlySoul'}},
@@ -5568,6 +5559,7 @@ return {
 			['SecondaryAug'] = 'Marquise Aspect of Frost',
 			['RangeAug'] = 'Marquise Aspect of Venom',
 			['VeiledBlade'] = 'Nightveil Emblem - DPS/82789/82856',
+			['Cranium (Pri/2nd)'] = 'Cranium of Eternal Pain',
 		},
 		['Cleric'] = {
 			['PrimaryAug'] = 'Trilliant Aspect of Survival',
@@ -5607,6 +5599,7 @@ return {
 			['PrimaryAug'] = 'Square Aspect of Survival',
 			['RangeAug'] = 'Square Aspect of Exchange',
 			['VeiledBastion'] = 'Nightveil Emblem - Tank/82787/82856',
+			['Tempest (Pri)'] = 'Tempest of the Wyrm',
 		},
 		['Ranger'] = {
 			['PrimaryAug'] = 'Marquise Aspect of Frost',
@@ -5624,6 +5617,7 @@ return {
 			['PrimaryAug'] = 'Square Aspect of Survival',
 			['RangeAug'] = 'Square Aspect of Exchange',
 			['VeiledBastion'] = 'Nightveil Emblem - Tank/82787/82856',
+			['Tempest (Pri)'] = 'Tempest of the Wyrm',
 		},
 		['Shaman'] = {
 			['PrimaryAug'] = 'Trilliant Aspect of Survival',
@@ -5634,6 +5628,7 @@ return {
 			['PrimaryAug'] = 'Square Aspect of Survival',
 			['RangeAug'] = 'Square Aspect of Exchange',
 			['VeiledBastion'] = 'Nightveil Emblem - Tank/82787/82856',
+			['Ember (Pri)'] = 'Ember of the Broodlords',
 		},
 		['Wizard'] = {
 			['PrimaryAug'] = 'Marquise Aspect of Flame',
@@ -5645,11 +5640,16 @@ return {
 			['Slots'] = {
 				{Name='Nightveil Augs', Slots={'Codex','PrimaryAug','SecondaryAug','RangeAug',}},
 				{Name='Chromatic Veil', Slots={'VeiledBastion','VeiledBlade','VeiledSeal','VeiledEclipse','Veiled Aug'}},
+				{Name='VP Hardcore', Slots={'Ember (Pri)','Tempest (Pri)','Cranium (Pri/2nd)','Sigil','Satchel','HeartAnguish','HeartDread'}},
 			}
 		},
 		['Template'] = {
 			['Codex'] = 'Codex of Numbers',
 			['Veiled Aug'] = 'Veiled Aug (any)/82857/82858/82859/82860',
+			['HeartAnguish'] = 'Heart of Anguish',
+			['HeartDread'] = 'Heart of Dread',
+			['Satchel'] = 'Ascendant Dragonhide Satchel',
+			['Sigil'] = 'Sigil of the Claws',
 		},
 	},
 	-- {Name='Brawler\'s', Slots={'Brawler\'s Amorphous Lightning','Brawler\'s Amorphous Flame','Brawler\'s Amorphous Frost','Brawler\'s Amorphous Venom','Brawler\'s Amorphous Vampirism','Brawler\'s Amorphous Enduring','Brawler\'s Amorphous Exchange','Brawler\'s Amorphous Chaos',}}
