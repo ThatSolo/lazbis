@@ -8,7 +8,7 @@ Inspired by TurboGear - Drel
 
 Tracker lua script for all the good stuff to have on Project Lazarus server.
 ]]
-local meta			= {version = '1.1.3', name = string.match(string.gsub(debug.getinfo(1, 'S').short_src, '\\init.lua', ''), "[^\\]+$")}
+local meta			= {version = '1.1.4', name = string.match(string.gsub(debug.getinfo(1, 'S').short_src, '\\init.lua', ''), "[^\\]+$")}
 local mq			= require('mq')
 local ImGui			= require('ImGui')
 -- Lazbis visual theme based on TurboGear v1.2.96 (drel-git/Turbo).
@@ -338,6 +338,10 @@ local dskHexFocus = { shared = {
   ["Druid"] = {name="Hideous Hex of Mental Prowess", focus="Mental Prowess", notes="No focus effect | +15 WIS/INT/CHA, +5 STR/STA/AGI/DEX, +130 hp, +360 mana, +13 ac, +10 resists"},
 }}
 
+-- Items that teach each catalog spell: spellTeachItems[class][spell] = {ids = {...}, names = {...}}.
+-- Used by the Spells tab to spot an unscribed scroll, tome or pack in a character's bags.
+local spellTeachItems = {}
+
 -- DoN learned abilities (spells, songs, discs, combat abilities, auras), from TurboGear v1.2.96.
 -- They are merged into the level 71 rows of the Spells tab, replacing the source of any spell already listed.
 do
@@ -600,6 +604,14 @@ do
                         source = ability.teaching_item_name or 'Dragons of Norrath'
                     end
                     local row = name .. '|' .. source
+                    local teach = { ids = {}, names = {} }
+                    if ability.primary_teaching_item_id then table.insert(teach.ids, ability.primary_teaching_item_id) end
+                    for _, id in ipairs(ability.alternate_teaching_item_ids or {}) do table.insert(teach.ids, id) end
+                    if ability.source_container_item_id then table.insert(teach.ids, ability.source_container_item_id) end
+                    if ability.teaching_item_name then table.insert(teach.names, ability.teaching_item_name) end
+                    if ability.source_type == 'bundle' and ability.source_name then table.insert(teach.names, ability.source_name) end
+                    spellTeachItems[className] = spellTeachItems[className] or {}
+                    spellTeachItems[className][name] = teach
                     if existing[name] then
                         classSpells[71][existing[name]] = row
                     else
@@ -772,6 +784,7 @@ local tradeskills		= {}
 local emptySlots		= {}
 local teams				= {}
 local spellData			= {}
+local spellBags			= {}	-- [spell] = name of the unscribed item in this character's bags, or false
 local groupSpellData	= {}
 
 -- Item list information
@@ -2124,19 +2137,50 @@ local function loadTradeskills()
 	}
 end
 
+-- Returns the name of a scroll, tome or pack in this character's bags that teaches the spell, or nil.
+local function findSpellInBags(className, spellName)
+    local function check(query)
+        local found = mq.TLO.FindItem(query)
+        if found() then return found.Name() end
+    end
+    local teach = spellTeachItems[className] and spellTeachItems[className][spellName]
+    if teach then
+        for _, id in ipairs(teach.ids) do
+            local found = check(id)
+            if found then return found end
+        end
+        for _, itemName in ipairs(teach.names) do
+            local found = check('=' .. itemName)
+            if found then return found end
+        end
+    end
+    for _, prefix in ipairs({'Spell: ', 'Song: ', 'Tome of ', 'Tome Pack: ', 'Spell Pack: '}) do
+        local found = check('=' .. prefix .. spellName)
+        if found then return found end
+    end
+end
+
+-- Offline records keep a spell found in bags as "In bags: <item>" in its location.
+local function spellBagItem(entry)
+    return entry[5] or (type(entry[3]) == 'string' and entry[3]:match('^In bags: (.+)$')) or nil
+end
+
 local function loadSpellStatuses()
     local allSpells, missingSpells = {}, {}
+    local className = mq.TLO.Me.Class()
     for _, level in ipairs({71,70,69,68,67,66}) do
-        local levelSpells = spellConfig[mq.TLO.Me.Class()][level]
+        local levelSpells = spellConfig[className][level]
         for _, configured in ipairs(levelSpells) do
             local details = splitToTable(configured, '|')
             local name, source = details[1], details[2]
             local known = (mq.TLO.Me.Book(name)() or 0) ~= 0 or
                 (mq.TLO.Me.CombatAbility(name)() or 0) ~= 0
+            local bagItem = not known and findSpellInBags(className, name) or nil
             spellData[name] = known and 1 or 0
-            allSpells[#allSpells + 1] = {level, name, source, known}
+            spellBags[name] = bagItem or false
+            allSpells[#allSpells + 1] = {level, name, source, known, bagItem}
             if not known then
-                missingSpells[#missingSpells + 1] = {level, name, source}
+                missingSpells[#missingSpells + 1] = {level, name, bagItem and ('In bags: ' .. bagItem) or source}
             end
         end
     end
@@ -4028,13 +4072,19 @@ local function bisGUIContent()
 												spellName = spellDetails[1]
 												local spellLocation = spellDetails[2]
 												spellData[spellName] = spellData[spellName] or mq.TLO.Me.Book(spellName)() or mq.TLO.Me.CombatAbility(spellName)() or 0
-												if not hideOwnedSpells or spellData[spellName] == 0 then
+												if spellData[spellName] == 0 and spellBags[spellName] == nil then
+													spellBags[spellName] = findSpellInBags(mq.TLO.Me.Class(), spellName) or false
+												end
+												local bagItem = spellData[spellName] == 0 and spellBags[spellName] or nil
+												local owned = spellData[spellName] ~= 0 or bagItem
+												if not hideOwnedSpells or not owned then
 													ImGui.TableNextRow()
 													ImGui.TableNextColumn()
-													ImGui.TextColored(spellData[spellName] == 0 and 1 or 0, spellData[spellName] ~= 0 and 1 or 0, 0, 1, '%s', spellName)
+													ImGui.TextColored(owned and 0 or 1, owned and 1 or 0, 0, 1, '%s', spellName)
+													if bagItem and ImGui.IsItemHovered() then ImGui.SetTooltip('In bags: %s', bagItem) end
 													ImGui.TableNextColumn()
 													ImGui.Text('%s', spellLocation)
-													if ImGui.IsItemHovered() then ImGui.SetTooltip('%s', spellLocation) end
+													if ImGui.IsItemHovered() then ImGui.SetTooltip('%s', bagItem and ('In bags: ' .. bagItem) or spellLocation) end
 												end
 											end
 											ImGui.TreePop()
@@ -4052,7 +4102,7 @@ local function bisGUIContent()
 									for _,level in ipairs({71,70,69,68,67,66}) do
 										local hasMissing = false
 										for _,entry in ipairs(data) do
-											if tonumber(entry[1]) == level and (not hideOwnedSpells or not entry[4]) then
+											if tonumber(entry[1]) == level and (not hideOwnedSpells or not (entry[4] or spellBagItem(entry))) then
 												hasMissing = true break
 											end
 										end
@@ -4061,13 +4111,16 @@ local function bisGUIContent()
 										ImGui.TableNextColumn()
 										if ImGui.TreeNodeEx(level..'##'..char.Name, bit32.bor(ImGuiTreeNodeFlags.SpanFullWidth, ImGuiTreeNodeFlags.DefaultOpen)) then
 											for _,entry in ipairs(data) do
-												if tonumber(entry[1]) == level and (not hideOwnedSpells or not entry[4]) then
+												local bagItem = not entry[4] and spellBagItem(entry) or nil
+												local owned = entry[4] or bagItem
+												if tonumber(entry[1]) == level and (not hideOwnedSpells or not owned) then
 													ImGui.TableNextRow()
 													ImGui.TableNextColumn()
-													ImGui.TextColored(entry[4] and 0.45 or 1, entry[4] and 0.90 or 0, entry[4] and 0.62 or 0, 1, '%s', entry[2])
+													ImGui.TextColored(owned and 0.45 or 1, owned and 0.90 or 0, owned and 0.62 or 0, 1, '%s', entry[2])
+													if bagItem and ImGui.IsItemHovered() then ImGui.SetTooltip('In bags: %s', bagItem) end
 													ImGui.TableNextColumn()
 													ImGui.Text('%s', entry[3])
-													if ImGui.IsItemHovered() then ImGui.SetTooltip('%s', entry[3]) end
+													if ImGui.IsItemHovered() then ImGui.SetTooltip('%s', bagItem and ('In bags: ' .. bagItem) or entry[3]) end
 												end
 											end
 											ImGui.TreePop()
