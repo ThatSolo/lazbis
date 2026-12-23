@@ -1918,7 +1918,7 @@ return {
 			['Neck'] = 'Choker of One Hundred Diamonds/71651',
 			['Back'] = 'Shroud of the Surging Storm/71656',
 			['Shoulder'] = 'Brimstone Spaulders/71635',
-			['Waist'] = 'Belt of the Black Dragon/71664',
+			['Waist'] = 'Thundercrash Girdle/71657',
 			['Finger1'] = 'Glimmering Fire Opal Band/71634',
 			['Finger2'] = 'Stormeye Band/71658',
 			['Ranged'] = 'Branch of the Twisting Tree/71627',
